@@ -1,11 +1,11 @@
 # Solarize Digitech - Next.js Website
 
-A modern, professional website built with Next.js 14, TypeScript, and Tailwind CSS featuring comprehensive digital transformation solutions.
+A modern, professional website built with Next.js 15, TypeScript, and Tailwind CSS featuring comprehensive digital transformation solutions.
 
 ## 🚀 Features
 
 ### Technology Stack
-- **Next.js 14** - React framework with App Router
+- **Next.js 15** - React framework with App Router
 - **TypeScript** - Type-safe development
 - **Tailwind CSS** - Utility-first styling
 - **Framer Motion** - Smooth animations
@@ -36,7 +36,7 @@ A modern, professional website built with Next.js 14, TypeScript, and Tailwind C
 ## 📦 Installation
 
 ### Prerequisites
-- Node.js 18+ 
+- Node.js 22+ (24 recommended)
 - npm or yarn
 
 ### Setup Steps

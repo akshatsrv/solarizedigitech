@@ -1,19 +1,20 @@
 import type { Metadata } from 'next'
-import { DM_Sans, Playfair_Display } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
+const dmSans = localFont({
   variable: '--font-dm-sans',
-  weight: ['300', '400', '500', '600', '700'],
+  src: '../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2',
+  weight: '100 1000',
 })
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
+const playfair = localFont({
   variable: '--font-playfair',
-  weight: ['400', '600', '700'],
+  src: '../node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2',
+  weight: '400 900',
+  adjustFontFallback: 'Times New Roman',
 })
 
 export const metadata: Metadata = {

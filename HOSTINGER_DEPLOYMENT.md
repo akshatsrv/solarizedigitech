@@ -9,7 +9,7 @@ This site is built as **fully static HTML** (Next.js `output: 'export'`). There 
 ## 1. Build locally
 
 ```bash
-npm install
+npm ci
 npm run build
 ```
 
@@ -66,10 +66,6 @@ After DNS propagates:
 3. Re-upload `out/` contents to `public_html/` (overwrite).
 
 No restart, no application logs, no process to monitor.
-
-## Known follow-ups
-
-- **Next.js 14.2.34 is end-of-life and has open advisories.** For a static export site these don't have a runtime attack surface (no SSR, no image optimizer, no middleware, no API routes running), but cleaning them up means upgrading to Next 16.x — a major-version jump that needs separate testing. Track this as a maintenance task, not a deployment blocker.
 
 ## Why we abandoned the Node.js / standalone deployment
 
