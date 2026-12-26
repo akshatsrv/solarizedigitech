@@ -1,276 +1,332 @@
 'use client'
 
 import { useState } from 'react'
-import { Mail, Phone, MapPin, Send, CheckCircle, Clock } from 'lucide-react'
+import Link from 'next/link'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowUpRight, Check } from 'lucide-react'
+import { CONTACT_INFO, SOLUTIONS } from '@/lib/site-data'
+import { sendWithEmailJS } from '@/lib/emailjs'
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     company: '',
-    phone: '',
+    capability: '',
+    services: [] as string[],
     message: '',
-    service: ''
   })
-  const [isSubmitted, setIsSubmitted] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Handle form submission here
-    setIsSubmitted(true)
-    setTimeout(() => {
-      setIsSubmitted(false)
-      setFormData({
-        name: '',
-        email: '',
-        company: '',
-        phone: '',
-        message: '',
-        service: ''
-      })
-    }, 3000)
+  const toggleService = (serviceName: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      services: prev.services.includes(serviceName)
+        ? prev.services.filter((s) => s !== serviceName)
+        : [...prev.services, serviceName],
+    }))
   }
+  const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    })
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setError(null)
+    setSubmitting(true)
+
+    try {
+      const formattedMessage = [
+        `Name: ${formData.name}`,
+        `Email: ${formData.email}`,
+        `Company: ${formData.company || 'Not provided'}`,
+        `Area of interest: ${formData.capability || 'General Enquiry'}`,
+        ...(formData.services.length > 0
+          ? [`Selected services: ${formData.services.join(', ')}`]
+          : []),
+        ``,
+        `Project details:`,
+        formData.message,
+      ].join('\n')
+
+      await sendWithEmailJS(
+        {
+          to_email: CONTACT_INFO.email,
+          from_name: formData.name,
+          from_email: formData.email,
+          subject: `New Inquiry: ${formData.capability || 'General Enquiry'} — ${formData.name}`,
+          message: formattedMessage,
+        },
+        process.env.NEXT_PUBLIC_EMAILJS_CONTACT_TEMPLATE_ID
+      )
+
+      setSubmitted(true)
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Could not send your inquiry. Please email sales@solarizedigitech.com.'
+      )
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
-    <div className="pt-20">
-      {/* Hero Section */}
-      <section className="relative bg-white py-16 md:py-20 lg:py-32">
-        <div className="container-custom px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-xs md:text-sm uppercase tracking-wider text-gray-600 mb-3 md:mb-4 font-semibold">
-              GET IN TOUCH
-            </p>
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-light text-gray-900 mb-6 md:mb-8 leading-tight">
-              Let's Start Your <span className="font-semibold">Digital Transformation</span>
-            </h1>
-            <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-              Connect with our experts to discuss how we can help transform your business with innovative digital solutions.
-            </p>
-          </div>
+    <>
+      <section className="bg-obsidian text-paper py-16 md:py-24">
+        <div className="container-site">
+          <nav className="text-xs text-muted-dark mb-10 flex items-center gap-2">
+            <Link href="/" className="hover:text-paper transition-colors">
+              Home
+            </Link>
+            <span>/</span>
+            <span className="text-paper">Contact</span>
+          </nav>
+
+          <p className="kicker-light mb-5">
+            <span className="kicker-dot" />
+            <span>CONTACT</span>
+          </p>
+          <h1 className="text-4xl sm:text-5xl md:text-[56px] font-bold tracking-[-0.03em] leading-[1.06] text-white max-w-3xl mb-6">
+            Tell us what needs to connect.
+          </h1>
+          <p className="text-base sm:text-lg text-muted-dark leading-relaxed max-w-2xl">
+            Share the workflow, equipment, platform or space you are planning. Our team in Sharjah will respond to scope next steps.
+          </p>
         </div>
       </section>
 
-      {/* Contact Form & Info Section */}
-      <section className="py-12 md:py-20 bg-gray-50">
-        <div className="container-custom px-4">
-          <div className="grid lg:grid-cols-2 gap-8 md:gap-12">
-            {/* Contact Form */}
-            <div className="bg-white rounded-lg p-6 md:p-8 lg:p-10">
-              <h2 className="text-2xl md:text-3xl font-light text-gray-900 mb-2">
-                Send Us a <span className="font-semibold">Message</span>
-              </h2>
-              <p className="text-sm md:text-base text-gray-600 mb-6 md:mb-8">
-                Fill out the form below and our team will get back to you within 24 hours.
-              </p>
-
-              {isSubmitted ? (
-                <div className="bg-gray-50 rounded-lg p-8 text-center">
-                  <CheckCircle className="w-16 h-16 text-gray-900 mx-auto mb-4" />
-                  <h3 className="text-2xl font-medium text-gray-900 mb-2">Thank You!</h3>
-                  <p className="text-gray-600">We've received your message and will be in touch soon.</p>
+      <section className="bg-paper py-16 md:py-24">
+        <div className="container-site grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-16">
+          {/* Form */}
+          <div>
+            {submitted ? (
+              <div className="border border-line bg-brand-tint/50 p-10">
+                <div className="w-10 h-10 bg-brand text-obsidian flex items-center justify-center mb-5">
+                  <Check className="w-5 h-5" />
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <label htmlFor="name" className="block text-sm font-medium text-gray-900 mb-2">
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-gray-900 focus:ring-1 focus:ring-gray-900 outline-none transition"
-                        placeholder="John Doe"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-gray-900 mb-2">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-gray-900 focus:ring-1 focus:ring-gray-900 outline-none transition"
-                        placeholder="john@company.com"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div>
-                      <label htmlFor="company" className="block text-sm font-medium text-gray-900 mb-2">
-                        Company Name
-                      </label>
-                      <input
-                        type="text"
-                        id="company"
-                        name="company"
-                        value={formData.company}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-gray-900 focus:ring-1 focus:ring-gray-900 outline-none transition"
-                        placeholder="Your Company"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="phone" className="block text-sm font-medium text-gray-900 mb-2">
-                        Phone Number
-                      </label>
-                      <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-gray-900 focus:ring-1 focus:ring-gray-900 outline-none transition"
-                        placeholder="+971 XX XXX XXXX"
-                      />
-                    </div>
-                  </div>
-
+                <h2 className="text-2xl font-bold text-obsidian mb-3">Inquiry received</h2>
+                <p className="text-base text-muted leading-relaxed mb-6">
+                  Thank you for reaching out. We have recorded your project details and will reply to {formData.email || 'your email'} shortly.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false)
+                    setFormData({
+                      name: '',
+                      email: '',
+                      company: '',
+                      capability: '',
+                      services: [],
+                      message: '',
+                    })
+                  }}
+                  className="btn-dark"
+                >
+                  Send another inquiry
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="service" className="block text-sm font-medium text-gray-900 mb-2">
-                      Service Interest
-                    </label>
-                    <select
-                      id="service"
-                      name="service"
-                      value={formData.service}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-gray-900 focus:ring-1 focus:ring-gray-900 outline-none transition"
+                    <label
+                      htmlFor="name"
+                      className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted mb-2"
                     >
-                      <option value="">Select a service</option>
-                      <option value="ai-analytics">AI & Data Analytics</option>
-                      <option value="digital-signage">Digital Signage</option>
-                      <option value="led-solutions">LED Solutions</option>
-                      <option value="cloud-solutions">Cloud Solutions</option>
-                      <option value="iot-engineering">IoT & Engineering</option>
-                      <option value="av-it-services">Audio-Visual & IT Services</option>
-                      <option value="digital-transformation">Digital Transformation</option>
-                      <option value="other">Other</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-gray-900 mb-2">
-                      Message *
+                      Name *
                     </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
+                    <input
+                      id="name"
+                      type="text"
                       required
-                      rows={6}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-gray-900 focus:ring-1 focus:ring-gray-900 outline-none transition resize-none"
-                      placeholder="Tell us about your project or requirements..."
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full px-4 py-3 bg-white border border-line text-obsidian text-sm focus:outline-none focus:border-brand-deep"
+                      placeholder="Your name"
                     />
                   </div>
+                  <div>
+                    <label
+                      htmlFor="email"
+                      className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted mb-2"
+                    >
+                      Work Email *
+                    </label>
+                    <input
+                      id="email"
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full px-4 py-3 bg-white border border-line text-obsidian text-sm focus:outline-none focus:border-brand-deep"
+                      placeholder="you@company.com"
+                    />
+                  </div>
+                </div>
 
-                  <button
-                    type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-gray-900 text-white font-medium rounded-full hover:bg-gray-800 transition-colors"
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div>
+                    <label
+                      htmlFor="company"
+                      className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted mb-2"
+                    >
+                      Company
+                    </label>
+                    <input
+                      id="company"
+                      type="text"
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                      className="w-full px-4 py-3 bg-white border border-line text-obsidian text-sm focus:outline-none focus:border-brand-deep"
+                      placeholder="Organization name"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="capability"
+                      className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted mb-2"
+                    >
+                      Area of interest
+                    </label>
+                    <select
+                      id="capability"
+                      value={formData.capability}
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          capability: e.target.value,
+                          services: e.target.value === 'Request Quotation' ? formData.services : [],
+                        })
+                      }
+                      className="w-full px-4 py-3 bg-white border border-line text-obsidian text-sm focus:outline-none focus:border-brand-deep"
+                    >
+                      <option value="">Select an option</option>
+                      <option value="General Enquiry">General Enquiry</option>
+                      <option value="Request Quotation">Request Quotation</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Multi-select solutions shown only when Request Quotation is selected */}
+                <AnimatePresence>
+                  {formData.capability === 'Request Quotation' && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="border border-line border-t-2 border-t-brand bg-sand/50 p-5">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted mb-3">
+                          Select services for quotation (multiple choice)
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                          {SOLUTIONS.map((s) => {
+                            const checked = formData.services.includes(s.name)
+                            return (
+                              <label
+                                key={s.slug}
+                                className={`flex items-center gap-2.5 px-3.5 py-2.5 border text-sm cursor-pointer transition-colors ${
+                                  checked
+                                    ? 'bg-brand-tint border-brand-deep text-obsidian font-medium'
+                                    : 'bg-white border-line text-obsidian/85 hover:border-brand-deep/60'
+                                }`}
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={checked}
+                                  onChange={() => toggleService(s.name)}
+                                  className="accent-brand-deep w-4 h-4 flex-shrink-0"
+                                />
+                                <span>{s.name}</span>
+                              </label>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                <div>
+                  <label
+                    htmlFor="message"
+                    className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted mb-2"
                   >
-                    <Send className="w-5 h-5" />
-                    Send Message
-                  </button>
-                </form>
-              )}
-            </div>
-
-            {/* Contact Information */}
-            <div>
-              <h2 className="text-2xl md:text-3xl font-light text-gray-900 mb-2">
-                Contact <span className="font-semibold">Information</span>
-              </h2>
-              <p className="text-sm md:text-base text-gray-600 mb-6 md:mb-8">
-                Reach out to us through any of the following channels. We're here to help!
-              </p>
-
-              <div className="space-y-5 md:space-y-6 mb-8 md:mb-10">
-                <div className="flex items-start space-x-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-gray-900 rounded-full flex items-center justify-center">
-                    <MapPin className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium text-gray-900 mb-1">Head Office</h3>
-                    <p className="text-gray-600">
-                      Sharjah Media City (Shams), Al Messaned,<br />
-                      Al Bataeh, Sharjah,<br />
-                      United Arab Emirates
-                    </p>
-                  </div>
+                    Project details *
+                  </label>
+                  <textarea
+                    id="message"
+                    rows={5}
+                    required
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="w-full px-4 py-3 bg-white border border-line text-obsidian text-sm focus:outline-none focus:border-brand-deep resize-none"
+                    placeholder="Briefly describe the equipment, systems, data or spaces involved."
+                  />
                 </div>
 
-                <div className="flex items-start space-x-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-gray-900 rounded-full flex items-center justify-center">
-                    <Mail className="w-6 h-6 text-white" />
+                {error && (
+                  <div
+                    role="alert"
+                    className="border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"
+                  >
+                    {error}
                   </div>
-                  <div>
-                    <h3 className="font-medium text-gray-900 mb-1">Email Us</h3>
-                    <a href="mailto:sales@solarizedigitech.com" className="text-gray-600 hover:text-gray-900 transition-colors">
-                      sales@solarizedigitech.com
-                    </a>
-                  </div>
-                </div>
+                )}
 
-                <div className="flex items-start space-x-4">
-                  <div className="flex-shrink-0 w-12 h-12 bg-gray-900 rounded-full flex items-center justify-center">
-                    <Phone className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium text-gray-900 mb-1">Call Us</h3>
-                    <a href="tel:+971564871647" className="text-gray-600 hover:text-gray-900 transition-colors">
-                      +971 56 487 1647
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Business Hours */}
-              <div className="bg-white rounded-lg p-6 md:p-8 border border-gray-200">
-                <div className="flex items-center gap-3 mb-5 md:mb-6">
-                  <div className="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center">
-                    <Clock className="w-5 h-5 text-white" />
-                  </div>
-                  <h3 className="text-lg md:text-xl font-medium text-gray-900">Business Hours</h3>
-                </div>
-                <div className="space-y-2.5 md:space-y-3 text-sm md:text-base text-gray-600">
-                  <div className="flex justify-between">
-                    <span>Sunday - Thursday:</span>
-                    <span className="font-medium text-gray-900">9:00 AM - 6:00 PM</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Friday:</span>
-                    <span className="font-medium text-gray-900">Closed</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Saturday:</span>
-                    <span className="font-medium text-gray-900">9:00 AM - 2:00 PM</span>
-                  </div>
-                  <div className="pt-3 mt-3 border-t border-gray-200 text-sm">
-                    <span className="text-gray-500">UAE Standard Time (GST/UTC+4)</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn-orange disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  <span>{submitting ? 'Sending...' : 'Send inquiry'}</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </form>
+            )}
           </div>
+
+          {/* Direct Contact Details */}
+          <aside className="border-t-2 border-t-brand border border-line bg-sand/60 p-8 h-fit">
+            <h2 className="text-lg font-bold text-obsidian mb-4">Contact details</h2>
+            <p className="text-sm text-muted leading-relaxed mb-6">{CONTACT_INFO.address}</p>
+            <div className="space-y-3 pt-5 border-t border-line">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-1">
+                  Email
+                </p>
+                <a
+                  href={`mailto:${CONTACT_INFO.email}`}
+                  className="block text-sm font-semibold text-brand-deep hover:underline"
+                >
+                  {CONTACT_INFO.email}
+                </a>
+                <a
+                  href={`mailto:${CONTACT_INFO.infoEmail}`}
+                  className="block text-sm font-semibold text-brand-deep hover:underline mt-1"
+                >
+                  {CONTACT_INFO.infoEmail}
+                </a>
+              </div>
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-1">
+                  Phone
+                </p>
+                <a
+                  href={CONTACT_INFO.phoneHref}
+                  className="text-sm font-semibold text-brand-deep hover:underline"
+                >
+                  {CONTACT_INFO.phone}
+                </a>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
-    </div>
+    </>
   )
 }
