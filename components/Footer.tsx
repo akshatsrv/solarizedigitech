@@ -1,85 +1,161 @@
 import Link from 'next/link'
-import { Linkedin, Twitter, Facebook, Mail } from 'lucide-react'
+import { Linkedin, Instagram, Facebook, MessageCircle } from 'lucide-react'
+import { CONTACT_INFO, SOLUTIONS, SOCIAL_LINKS } from '@/lib/site-data'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-gray-900 text-white">
-      <div className="container-custom section-padding">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+    <footer className="bg-obsidian text-paper">
+      <div className="container-site py-16 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand Column */}
-          <div className="lg:col-span-1">
-            <Link href="/" className="font-serif text-2xl font-bold inline-block mb-4">
-              Solarize Digitech
+          <div>
+            <Link href="/" className="inline-block mb-5 hover:opacity-85 transition-opacity">
+              <img
+                src="/logo.png"
+                alt="Solarize Digitech"
+                className="h-10 w-auto object-contain"
+              />
             </Link>
-            <p className="text-gray-400 leading-relaxed mb-6">
-              Transforming businesses through innovative digital solutions. We empower organizations with AI, Cloud, IoT, and Enterprise technologies.
+            <p className="text-sm text-muted-dark leading-relaxed max-w-[260px] mb-6">
+              {CONTACT_INFO.tagline}
             </p>
-            <div className="flex space-x-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent-500 transition-colors">
-                <Linkedin className="w-5 h-5" />
+            <div className="flex items-center gap-3">
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Solarize Digitech on Instagram"
+                className="w-9 h-9 border border-white/15 flex items-center justify-center text-paper/80 hover:border-brand hover:text-brand transition-colors"
+              >
+                <Instagram className="w-4 h-4" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent-500 transition-colors">
-                <Twitter className="w-5 h-5" />
+              <a
+                href={SOCIAL_LINKS.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Solarize Digitech on LinkedIn"
+                className="w-9 h-9 border border-white/15 flex items-center justify-center text-paper/80 hover:border-brand hover:text-brand transition-colors"
+              >
+                <Linkedin className="w-4 h-4" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent-500 transition-colors">
-                <Facebook className="w-5 h-5" />
+              <a
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Solarize Digitech on Facebook"
+                className="w-9 h-9 border border-white/15 flex items-center justify-center text-paper/80 hover:border-brand hover:text-brand transition-colors"
+              >
+                <Facebook className="w-4 h-4" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-accent-500 transition-colors">
-                <Mail className="w-5 h-5" />
+              <a
+                href={SOCIAL_LINKS.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp"
+                className="w-9 h-9 border border-white/15 flex items-center justify-center text-paper/80 hover:border-brand hover:text-brand transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
               </a>
             </div>
           </div>
 
           {/* Solutions Column */}
           <div>
-            <h4 className="font-semibold text-lg mb-4">Solutions</h4>
-            <ul className="space-y-2">
-              <li><Link href="/solutions/ai-analytics" className="text-gray-400 hover:text-accent-500 transition-colors">AI & Data Analytics</Link></li>
-              <li><Link href="/solutions/cloud" className="text-gray-400 hover:text-accent-500 transition-colors">Cloud Solutions</Link></li>
-              <li><Link href="/solutions/enterprise" className="text-gray-400 hover:text-accent-500 transition-colors">Enterprise Solutions</Link></li>
-              <li><Link href="/solutions/iot" className="text-gray-400 hover:text-accent-500 transition-colors">IoT & Digital Engineering</Link></li>
-              <li><Link href="/solutions/digital-signage" className="text-gray-400 hover:text-accent-500 transition-colors">Digital Signage</Link></li>
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand font-medium mb-5">
+              SOLUTIONS
+            </h3>
+            <ul className="space-y-3 text-sm text-paper/90">
+              {SOLUTIONS.map((item) => (
+                <li key={item.slug}>
+                  <Link href={item.href} className="hover:text-brand transition-colors">
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Industries Column */}
+          {/* Explore Column */}
           <div>
-            <h4 className="font-semibold text-lg mb-4">Industries</h4>
-            <ul className="space-y-2">
-              <li><Link href="/industries/hospitality" className="text-gray-400 hover:text-accent-500 transition-colors">Hospitality</Link></li>
-              <li><Link href="/industries/retail" className="text-gray-400 hover:text-accent-500 transition-colors">Retail</Link></li>
-              <li><Link href="/industries/healthcare" className="text-gray-400 hover:text-accent-500 transition-colors">Healthcare</Link></li>
-              <li><Link href="/industries/corporate" className="text-gray-400 hover:text-accent-500 transition-colors">Corporate</Link></li>
-              <li><Link href="/industries/manufacturing" className="text-gray-400 hover:text-accent-500 transition-colors">Manufacturing</Link></li>
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand font-medium mb-5">
+              EXPLORE
+            </h3>
+            <ul className="space-y-3 text-sm text-paper/90">
+              <li>
+                <Link href="/industries" className="hover:text-brand transition-colors">
+                  Industries
+                </Link>
+              </li>
+              <li>
+                <Link href="/work" className="hover:text-brand transition-colors">
+                  Work
+                </Link>
+              </li>
+              <li>
+                <Link href="/insights" className="hover:text-brand transition-colors">
+                  Insights
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-brand transition-colors">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:text-brand transition-colors">
+                  FAQ
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-brand transition-colors">
+                  Contact
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Company Column */}
+          {/* Contact Column */}
           <div>
-            <h4 className="font-semibold text-lg mb-4">Company</h4>
-            <ul className="space-y-2">
-              <li><Link href="/about" className="text-gray-400 hover:text-accent-500 transition-colors">About Us</Link></li>
-              <li><Link href="/insights" className="text-gray-400 hover:text-accent-500 transition-colors">Insights</Link></li>
-              <li><Link href="/contact" className="text-gray-400 hover:text-accent-500 transition-colors">Contact</Link></li>
-              <li><Link href="/careers" className="text-gray-400 hover:text-accent-500 transition-colors">Careers</Link></li>
-              <li><Link href="/partners" className="text-gray-400 hover:text-accent-500 transition-colors">Partners</Link></li>
-            </ul>
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand font-medium mb-5">
+              CONTACT
+            </h3>
+            <p className="text-sm text-muted-dark leading-relaxed mb-4">
+              {CONTACT_INFO.address}
+            </p>
+            <div className="space-y-2 text-sm text-paper/95">
+              <a
+                href={`mailto:${CONTACT_INFO.email}`}
+                className="block hover:text-brand transition-colors"
+              >
+                {CONTACT_INFO.email}
+              </a>
+              <a
+                href={`mailto:${CONTACT_INFO.infoEmail}`}
+                className="block hover:text-brand transition-colors"
+              >
+                {CONTACT_INFO.infoEmail}
+              </a>
+              <a
+                href={CONTACT_INFO.phoneHref}
+                className="block hover:text-brand transition-colors"
+              >
+                {CONTACT_INFO.phone}
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-gray-800">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-gray-400 text-sm">
-              &copy; {currentYear} Solarize Digitech. All rights reserved.
+        <div className="mt-16 pt-6 border-t border-line-dark flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-muted-dark">
+          <p>&copy; {currentYear} {CONTACT_INFO.company}</p>
+          <div className="flex items-center gap-6">
+            <Link href="/privacy" className="hover:text-brand transition-colors">
+              Privacy Policy
+            </Link>
+            <p className="font-mono uppercase tracking-[0.1em] text-[10px]">
+              Sharjah · United Arab Emirates
             </p>
-            <div className="flex space-x-6 text-sm">
-              <Link href="/privacy" className="text-gray-400 hover:text-accent-500 transition-colors">Privacy Policy</Link>
-              <Link href="/terms" className="text-gray-400 hover:text-accent-500 transition-colors">Terms of Service</Link>
-              <Link href="/cookies" className="text-gray-400 hover:text-accent-500 transition-colors">Cookie Policy</Link>
-            </div>
           </div>
         </div>
       </div>

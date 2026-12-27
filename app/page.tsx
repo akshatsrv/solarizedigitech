@@ -1,197 +1,183 @@
-// Homepage - Solarize DigiTech
 import Link from 'next/link'
 import Image from 'next/image'
-import { Brain, Cloud, Building2, Cpu, TrendingUp, Users, Award, Target, ArrowRight } from 'lucide-react'
-import SolutionsCarousel from '@/components/SolutionsCarousel'
+import { ArrowUpRight } from 'lucide-react'
+import HeroSlider from '@/components/HeroSlider'
+import SystemMapSection from '@/components/SystemMapSection'
+import StatsSection from '@/components/StatsSection'
+import IndustriesSpotlight from '@/components/IndustriesSpotlight'
+import PartnersClientsSection from '@/components/PartnersClientsSection'
+import OnlinePresenceSection from '@/components/OnlinePresenceSection'
+import { DELIVERY_STEPS, INSIGHTS } from '@/lib/site-data'
 
 export default function Home() {
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative bg-white pt-24 md:pt-32 pb-12 md:pb-16">
-        <div className="container-custom px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-xs md:text-sm uppercase tracking-wider text-gray-500 mb-4 md:mb-6 font-medium">
-              WELCOME TO SOLARIZE DIGITECH
+      {/* Multi-Slide Hero Carousel */}
+      <HeroSlider />
+
+      {/* 01 / Connected Solutions + Interactive System Map */}
+      <SystemMapSection />
+
+      {/* Key Metrics */}
+      <StatsSection />
+
+      {/* 02 / Featured Work Full-Bleed Banner */}
+      <section className="relative bg-obsidian text-paper overflow-hidden">
+        <Image
+          src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1600&q=80"
+          alt="Connected manufacturing and predictive maintenance"
+          fill
+          className="object-cover opacity-35"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-obsidian/45" />
+
+        <div className="relative z-10 container-site py-20 md:py-28">
+          <div className="max-w-2xl">
+            <p className="kicker-light mb-5">
+              <span className="kicker-dot" />
+              <span>02 / FEATURED WORK</span>
             </p>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-light text-gray-900 leading-tight">
-              Revolutionize Your Enterprise with<br className="hidden sm:block" />
-              Intelligent Digital Solutions
-            </h1>
-          </div>
-        </div>
-      </section>
-
-      {/* Solutions Carousel */}
-      <section className="py-12 md:py-16 bg-white">
-        <SolutionsCarousel />
-      </section>
-
-      {/* Industries Spotlight */}
-      <section className="py-12 md:py-20 bg-white">
-        <div className="container-custom px-4">
-          <div className="mb-8 md:mb-12 text-center">
-            <p className="text-xs md:text-sm uppercase tracking-wider text-gray-500 mb-3 md:mb-4 font-medium">INDUSTRY EXPERTISE</p>
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-light text-gray-900">
-              Delivering Impact Across <span className="font-semibold">Key Industries</span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-white mb-6">
+              From Emaar &amp; Abu Dhabi Ports to Enterprise AI.
             </h2>
-          </div>
+            <p className="text-base text-paper/80 leading-relaxed mb-10 max-w-xl">
+              Solarize connects PADS4 digital signage, rugged industrial mini PCs, LED KPI dashboards and generative AI/ML across UAE hospitality, healthcare, ports and manufacturing.
+            </p>
 
-          <div className="grid gap-4 md:gap-5 grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-            {/* Healthcare */}
-            <Link href="/industries/healthcare" className="group relative overflow-hidden rounded-lg aspect-[3/4] bg-gray-900">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-10" />
-              <Image
-                src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=80"
-                alt="Healthcare Industry"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4 z-20">
-                <h3 className="text-sm md:text-base font-medium text-white">Healthcare</h3>
+            {/* Hairline Case Study Spec Table */}
+            <div className="border-t border-white/15 divide-y divide-white/15 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-2 py-4 text-sm">
+                <span className="text-muted-dark font-medium">Deployments</span>
+                <span className="text-paper/95">
+                  Emaar Socio Park Dubai Hills, Abu Dhabi Ports, Burjeel Tajmeel Clinic, Balmer Lawrie &amp; Holiday Inn.
+                </span>
               </div>
-            </Link>
+              <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-2 py-4 text-sm">
+                <span className="text-muted-dark font-medium">Implementation</span>
+                <span className="text-paper/95">
+                  PADS4 CMS, BMS elevator screens, crane mini PCs, Azure AI chatbots &amp; pharma inventory forecasting.
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-2 py-4 text-sm">
+                <span className="text-muted-dark font-medium">Verified Impact</span>
+                <span className="text-brand font-medium">
+                  27% faster CRM response · 35–45% lower pharma holding cost · 20% better health forecasting.
+                </span>
+              </div>
+            </div>
 
-            {/* Manufacturing */}
-            <Link href="/industries/manufacturing" className="group relative overflow-hidden rounded-lg aspect-[3/4] bg-gray-900">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-10" />
-              <Image
-                src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=600&q=80"
-                alt="Manufacturing Industry"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4 z-20">
-                <h3 className="text-sm md:text-base font-medium text-white">Manufacturing</h3>
-              </div>
-            </Link>
-
-            {/* Retail */}
-            <Link href="/industries/retail" className="group relative overflow-hidden rounded-lg aspect-[3/4] bg-gray-900">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-10" />
-              <Image
-                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80"
-                alt="Retail Industry"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4 z-20">
-                <h3 className="text-sm md:text-base font-medium text-white">Retail</h3>
-              </div>
-            </Link>
-
-            {/* Hospitality */}
-            <Link href="/industries/hospitality" className="group relative overflow-hidden rounded-lg aspect-[3/4] bg-gray-900">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-10" />
-              <Image
-                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80"
-                alt="Hospitality Industry"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4 z-20">
-                <h3 className="text-sm md:text-base font-medium text-white">Hospitality</h3>
-              </div>
-            </Link>
-
-            {/* Corporate */}
-            <Link href="/industries/corporate" className="group relative overflow-hidden rounded-lg aspect-[3/4] bg-gray-900">
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent z-10" />
-              <Image
-                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80"
-                alt="Corporate Solutions"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute bottom-0 left-0 right-0 p-3 md:p-4 z-20">
-                <h3 className="text-sm md:text-base font-medium text-white">Corporate</h3>
-              </div>
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline"
+            >
+              <span>View all 5 flagship case studies</span>
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Insights Section */}
-      <section className="py-12 md:py-20 bg-gray-50">
-        <div className="container-custom px-4">
-          <div className="mb-8 md:mb-12 text-center">
-            <p className="text-xs md:text-sm uppercase tracking-wider text-gray-500 mb-3 md:mb-4 font-medium">INSIGHTS & PERSPECTIVES</p>
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-light text-gray-900">
-              Our Latest <span className="font-semibold">Thinking</span>
+      {/* 03 / Industries Interactive Spotlight */}
+      <IndustriesSpotlight />
+
+      {/* Partners & Clients Logo Wall */}
+      <PartnersClientsSection />
+
+      {/* 04 / Delivery & Support */}
+      <section className="bg-sand py-20 md:py-28 border-y border-line">
+        <div className="container-site">
+          <div className="max-w-xl mb-12">
+            <p className="kicker-dark mb-5">
+              <span className="kicker-dot" />
+              <span>04 / DELIVERY &amp; SUPPORT</span>
+            </p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-obsidian mb-5">
+              From requirements to rollout.
             </h2>
+            <p className="text-base text-muted leading-relaxed">
+              A planning outline based on Solarize&apos;s stated services. Scope, implementation and support terms are agreed for each project.
+            </p>
           </div>
 
-          <div className="grid gap-6 md:gap-8 md:grid-cols-3 max-w-5xl mx-auto">
-            <Link href="/insights" className="group">
-              <div className="relative overflow-hidden rounded-lg aspect-[4/3] bg-gray-900 mb-3 md:mb-4">
-                <Image
-                  src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80"
-                  alt="Article"
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                />
+          <div className="border-t border-obsidian/15 divide-y divide-obsidian/15">
+            {DELIVERY_STEPS.map((step) => (
+              <div
+                key={step.index}
+                className="grid grid-cols-1 md:grid-cols-[64px_1fr] gap-3 py-7"
+              >
+                <span className="font-mono text-xs text-brand-deep font-medium pt-1">
+                  {step.index}
+                </span>
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold text-obsidian mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+                    {step.description}
+                  </p>
+                </div>
               </div>
-              <p className="text-xs text-gray-500 mb-2 uppercase tracking-wider">ARTICLE</p>
-              <h3 className="text-base md:text-lg font-light text-gray-900 group-hover:text-gray-600 transition-colors">
-                The Future of Enterprise AI: Key Trends for 2026
-              </h3>
-            </Link>
-
-            <Link href="/insights" className="group">
-              <div className="relative overflow-hidden rounded-lg aspect-[4/3] bg-gray-900 mb-3 md:mb-4">
-                <Image
-                  src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80"
-                  alt="Article"
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-              <p className="text-xs text-gray-500 mb-2 uppercase tracking-wider">CASE STUDY</p>
-              <h3 className="text-base md:text-lg font-light text-gray-900 group-hover:text-gray-600 transition-colors">
-                Reducing Cloud Costs by 60% for a Global Retailer
-              </h3>
-            </Link>
-
-            <Link href="/insights" className="group">
-              <div className="relative overflow-hidden rounded-lg aspect-[4/3] bg-gray-900 mb-3 md:mb-4">
-                <Image
-                  src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=800&q=80"
-                  alt="Article"
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-              <p className="text-xs text-gray-500 mb-2 uppercase tracking-wider">WHITEPAPER</p>
-              <h3 className="text-base md:text-lg font-light text-gray-900 group-hover:text-gray-600 transition-colors">
-                Manufacturing Excellence Through IoT Analytics
-              </h3>
-            </Link>
-          </div>
-
-          <div className="text-center mt-8 md:mt-12">
-            <Link href="/insights" className="inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 border border-gray-900 text-gray-900 text-sm md:text-base font-medium rounded-full hover:bg-gray-900 hover:text-white transition-colors">
-              View All Insights
-            </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-white border-t border-gray-200">
-        <div className="container-custom text-center px-4">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-light text-gray-900 mb-6 md:mb-8">
-            Ready to <span className="font-semibold">Transform Your Business?</span>
-          </h2>
-          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
-            <Link href="/contact" className="inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 bg-gray-900 text-white text-sm md:text-base font-medium rounded-full hover:bg-gray-800 transition-colors">
-              Schedule Consultation
+      {/* 05 / Insights */}
+      <section className="bg-paper py-20 md:py-28">
+        <div className="container-site">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+            <div>
+              <p className="kicker-dark mb-4">
+                <span className="kicker-dot" />
+                <span>05 / INSIGHTS</span>
+              </p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.03em] text-obsidian">
+                Before you build.
+              </h2>
+            </div>
+
+            <Link href="/insights" className="btn-ghost-light self-start sm:self-auto">
+              <span>All insights</span>
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
-            <Link href="/insights" className="inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 border border-gray-900 text-gray-900 text-sm md:text-base font-medium rounded-full hover:bg-gray-50 transition-colors">
-              Explore Case Studies
-            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {INSIGHTS.map((article) => (
+              <Link
+                key={article.index}
+                href={article.href}
+                className="group flex flex-col"
+              >
+                <div className="relative aspect-[16/10] w-full bg-obsidian overflow-hidden mb-5">
+                  <Image
+                    src={article.image}
+                    alt={article.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-brand-deep font-medium mb-3">
+                  {article.index} / {article.category}
+                </p>
+                <h3 className="text-xl font-bold tracking-tight leading-snug text-obsidian group-hover:text-brand-deep transition-colors mb-3">
+                  {article.title}
+                </h3>
+                <p className="text-sm text-muted leading-relaxed mb-5 flex-1">
+                  {article.excerpt}
+                </p>
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep group-hover:underline">
+                  <span>Read article</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
+
+      {/* Our Online Presence */}
+      <OnlinePresenceSection />
     </>
   )
 }
