@@ -25,6 +25,11 @@ export const metadata: Metadata = {
     'Solarize Digitech helps organizations connect their equipment, cloud platforms, business software and displays so teams can see what is happening and act on it.',
   keywords:
     'Solarize Digitech, IoT, Digital Engineering, Cloud Solutions, AI, Data Analytics, Enterprise Solutions, Digital Signage, UAE',
+  icons: {
+    icon: '/favicon.png',
+    shortcut: '/favicon.png',
+    apple: '/favicon.png',
+  },
 }
 
 export default function RootLayout({

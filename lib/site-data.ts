@@ -831,8 +831,8 @@ export const ONLINE_PRESENCE = [
     category: 'B2B Network',
   },
   {
-    name: 'LinkedIn',
-    href: 'https://www.linkedin.com/company/solarizedigitech?originalSubdomain=ae',
-    category: 'Company Profile',
+    name: 'Dubai Companies List',
+    href: 'https://dubaicompanieslist.com/business/solarize-digitech-llc/',
+    category: 'UAE Directory',
   },
 ]
