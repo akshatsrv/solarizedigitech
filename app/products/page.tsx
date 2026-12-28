@@ -1,7 +1,15 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import { PRODUCTS } from '@/lib/site-data'
+
+export const metadata: Metadata = {
+  title: 'Digital Kiosks, LED Video Walls, ESL & IoT Hardware UAE',
+  description:
+    'Interactive wayfinding kiosks, hospitality check-in kiosks, AI avatar kiosks, Electronic Shelf Labels (ESL), indoor/outdoor LED walls, and industrial IoT gateways in the UAE.',
+  alternates: { canonical: '/products' },
+}
 
 export default function ProductsPage() {
   return (

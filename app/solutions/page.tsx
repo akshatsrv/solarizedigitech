@@ -1,7 +1,15 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { SOLUTIONS, EXTRA_SOLUTIONS, DELIVERY_TIERS } from '@/lib/site-data'
 import SystemMapSection from '@/components/SystemMapSection'
+
+export const metadata: Metadata = {
+  title: 'AI, IoT, Cloud, Enterprise & Digital Signage Solutions UAE',
+  description:
+    'End-to-end AI & Data Analytics, IoT & Digital Engineering, Cloud, Enterprise ERP/CRM, Digital Signage, Hybrid Workplace, and Unified Communications in the UAE.',
+  alternates: { canonical: '/solutions' },
+}
 
 export default function SolutionsPage() {
   return (

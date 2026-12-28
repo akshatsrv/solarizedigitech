@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import StatsSection from '@/components/StatsSection'
@@ -6,6 +7,13 @@ import {
   COMPANY_MILESTONES,
   DELIVERY_APPROACH_4,
 } from '@/lib/site-data'
+
+export const metadata: Metadata = {
+  title: 'Company & About Us — UAE AI, IT & AV System Integrator',
+  description:
+    'Solarize Digitech LLC is a UAE-headquartered AI, IT & AV system integrator in Sharjah Media City (Shams) delivering connected enterprise software, signage, and IoT.',
+  alternates: { canonical: '/about' },
+}
 
 export default function AboutPage() {
   return (

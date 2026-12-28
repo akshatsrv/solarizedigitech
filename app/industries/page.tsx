@@ -1,7 +1,15 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import { INDUSTRIES, EXTRA_VERTICALS } from '@/lib/site-data'
+
+export const metadata: Metadata = {
+  title: 'Industries — Healthcare, Hospitality, Retail, Corporate & Manufacturing UAE',
+  description:
+    'Tailored AI, IoT, Digital Signage, Interactive Kiosks, and AV/IT solutions for Manufacturing, Healthcare, Retail, Hospitality, Corporate, Airports, F&B & Real Estate in the UAE.',
+  alternates: { canonical: '/industries' },
+}
 
 export default function IndustriesPage() {
   return (

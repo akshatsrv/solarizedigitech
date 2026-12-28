@@ -1,7 +1,15 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import { PORTFOLIO_PROJECTS } from '@/lib/site-data'
+
+export const metadata: Metadata = {
+  title: 'Work & Case Studies — UAE Enterprise, AI & Signage Projects',
+  description:
+    'Explore Solarize Digitech deployments across UAE hospitality, healthcare, ports, manufacturing, generative AI CRM, and enterprise ERP platforms.',
+  alternates: { canonical: '/work' },
+}
 
 export default function WorkPage() {
   return (

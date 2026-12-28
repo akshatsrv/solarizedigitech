@@ -1,7 +1,15 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import { INSIGHTS } from '@/lib/site-data'
+
+export const metadata: Metadata = {
+  title: 'Insights — Enterprise AI, IoT & Digital Signage Guides',
+  description:
+    'Practical guides and perspectives on enterprise AI, industrial IoT predictive maintenance, and digital signage specification in the UAE.',
+  alternates: { canonical: '/insights' },
+}
 
 export default function InsightsPage() {
   return (

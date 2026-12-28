@@ -1,6 +1,14 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PARTNERS, CLIENTS } from '@/lib/site-data'
 import PartnerFormSection from '@/components/PartnerFormSection'
+
+export const metadata: Metadata = {
+  title: 'Technology Partners & UAE Clients',
+  description:
+    'Strategic technology alliances and UAE enterprise clients served by Solarize Digitech across AI, cloud, digital signage, LED displays, and IoT.',
+  alternates: { canonical: '/partners' },
+}
 
 export default function PartnersPage() {
   return (
