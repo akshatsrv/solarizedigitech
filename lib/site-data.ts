@@ -845,4 +845,9 @@ export const ONLINE_PRESENCE = [
     href: 'https://www.trustpilot.com/review/solarizedigitech.com',
     category: 'Customer Reviews',
   },
+  {
+    name: 'Crunchbase',
+    href: 'https://www.crunchbase.com/organization/solarize-digitech',
+    category: 'Company Database',
+  },
 ]

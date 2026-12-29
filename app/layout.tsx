@@ -110,6 +110,7 @@ const structuredData = {
         'https://enterpriseleague.com/company/solarize-digitech',
         'https://dubaicompanieslist.com/business/solarize-digitech-llc/',
         'https://www.trustpilot.com/review/solarizedigitech.com',
+        'https://www.crunchbase.com/organization/solarize-digitech',
       ],
     },
     {
