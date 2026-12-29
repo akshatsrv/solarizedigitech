@@ -101,6 +101,7 @@ const structuredData = {
       email: 'info@solarizedigitech.com',
       telephone: '+971564871647',
       sameAs: [
+        'https://share.google/4wBGnlCZ86Gcf7lB9',
         'https://www.instagram.com/solarize.digitech/',
         'https://www.linkedin.com/company/solarizedigitech?originalSubdomain=ae',
         'https://www.facebook.com/profile.php?id=61598176943400',

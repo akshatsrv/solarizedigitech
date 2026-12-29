@@ -816,6 +816,11 @@ export const SOCIAL_LINKS = {
 
 export const ONLINE_PRESENCE = [
   {
+    name: 'Google Business Profile',
+    href: 'https://share.google/4wBGnlCZ86Gcf7lB9',
+    category: 'Google Search & Maps',
+  },
+  {
     name: 'GoodFirms',
     href: 'https://www.goodfirms.co/company/solarize-digitech',
     category: 'Verified Reviews',

@@ -1,13 +1,22 @@
+'use client'
+
 import Link from 'next/link'
+import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { PARTNERS, CLIENTS } from '@/lib/site-data'
 
 export default function PartnersClientsSection() {
   return (
-    <section className="bg-sand py-20 md:py-24 border-y border-line">
+    <section className="bg-sand py-20 md:py-24 border-y border-line overflow-hidden">
       <div className="container-site">
         {/* Partners */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10"
+        >
           <div>
             <p className="kicker-dark mb-4">
               <span className="kicker-dot" />
@@ -21,19 +30,27 @@ export default function PartnersClientsSection() {
             <span>All partners &amp; clients</span>
             <ArrowUpRight className="w-4 h-4" />
           </Link>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 border-t border-l border-obsidian/15 mb-4">
-          {PARTNERS.map((partner) => (
-            <div
+          {PARTNERS.map((partner, idx) => (
+            <motion.div
               key={partner.name}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.4,
+                delay: idx * 0.05,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className="p-6 border-r border-b border-obsidian/15 bg-paper/40 hover:bg-brand-tint/40 transition-colors"
             >
               <p className="text-base font-bold text-obsidian mb-1">{partner.name}</p>
               <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
                 {partner.category}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
 
@@ -52,10 +69,18 @@ export default function PartnersClientsSection() {
             UAE &amp; GLOBAL CUSTOMER BASE
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {CLIENTS.map((client) => (
-              <div
+            {CLIENTS.map((client, idx) => (
+              <motion.div
                 key={client.name}
-                className="px-4 py-4 border border-obsidian/10 bg-paper/60 flex flex-col justify-center text-center"
+                initial={{ opacity: 0, scale: 0.96, y: 10 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.35,
+                  delay: idx * 0.035,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="px-4 py-4 border border-obsidian/10 bg-paper/60 hover:border-brand-deep/40 flex flex-col justify-center text-center transition-colors"
               >
                 <span className="text-xs sm:text-sm font-semibold text-obsidian mb-1">
                   {client.name}
@@ -63,7 +88,7 @@ export default function PartnersClientsSection() {
                 <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
                   {client.sector}
                 </span>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

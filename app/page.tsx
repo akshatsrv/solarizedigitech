@@ -7,6 +7,7 @@ import StatsSection from '@/components/StatsSection'
 import IndustriesSpotlight from '@/components/IndustriesSpotlight'
 import PartnersClientsSection from '@/components/PartnersClientsSection'
 import OnlinePresenceSection from '@/components/OnlinePresenceSection'
+import Reveal from '@/components/Reveal'
 import { DELIVERY_STEPS, INSIGHTS } from '@/lib/site-data'
 
 export default function Home() {
@@ -32,7 +33,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-obsidian/45" />
 
         <div className="relative z-10 container-site py-20 md:py-28">
-          <div className="max-w-2xl">
+          <Reveal className="max-w-2xl">
             <p className="kicker-light mb-5">
               <span className="kicker-dot" />
               <span>02 / FEATURED WORK</span>
@@ -73,7 +74,7 @@ export default function Home() {
               <span>View all 5 flagship case studies</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -100,23 +101,22 @@ export default function Home() {
           </div>
 
           <div className="border-t border-obsidian/15 divide-y divide-obsidian/15">
-            {DELIVERY_STEPS.map((step) => (
-              <div
-                key={step.index}
-                className="grid grid-cols-1 md:grid-cols-[64px_1fr] gap-3 py-7"
-              >
-                <span className="font-mono text-xs text-brand-deep font-medium pt-1">
-                  {step.index}
-                </span>
-                <div>
-                  <h3 className="text-lg sm:text-xl font-bold text-obsidian mb-2">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
-                    {step.description}
-                  </p>
+            {DELIVERY_STEPS.map((step, idx) => (
+              <Reveal key={step.index} delay={idx * 0.08}>
+                <div className="grid grid-cols-1 md:grid-cols-[64px_1fr] gap-3 py-7">
+                  <span className="font-mono text-xs text-brand-deep font-medium pt-1">
+                    {step.index}
+                  </span>
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-bold text-obsidian mb-2">
+                      {step.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
+                      {step.description}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -143,34 +143,35 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {INSIGHTS.map((article) => (
-              <Link
-                key={article.index}
-                href={article.href}
-                className="group flex flex-col"
-              >
-                <div className="relative aspect-[16/10] w-full bg-obsidian overflow-hidden mb-5">
-                  <Image
-                    src={article.image}
-                    alt={article.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-brand-deep font-medium mb-3">
-                  {article.index} / {article.category}
-                </p>
-                <h3 className="text-xl font-bold tracking-tight leading-snug text-obsidian group-hover:text-brand-deep transition-colors mb-3">
-                  {article.title}
-                </h3>
-                <p className="text-sm text-muted leading-relaxed mb-5 flex-1">
-                  {article.excerpt}
-                </p>
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep group-hover:underline">
-                  <span>Read article</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </span>
-              </Link>
+            {INSIGHTS.map((article, idx) => (
+              <Reveal key={article.index} delay={idx * 0.1}>
+                <Link
+                  href={article.href}
+                  className="group flex flex-col"
+                >
+                  <div className="relative aspect-[16/10] w-full bg-obsidian overflow-hidden mb-5">
+                    <Image
+                      src={article.image}
+                      alt={article.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-brand-deep font-medium mb-3">
+                    {article.index} / {article.category}
+                  </p>
+                  <h3 className="text-xl font-bold tracking-tight leading-snug text-obsidian group-hover:text-brand-deep transition-colors mb-3">
+                    {article.title}
+                  </h3>
+                  <p className="text-sm text-muted leading-relaxed mb-5 flex-1">
+                    {article.excerpt}
+                  </p>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep group-hover:underline">
+                    <span>Read article</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
