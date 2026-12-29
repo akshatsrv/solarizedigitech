@@ -835,4 +835,9 @@ export const ONLINE_PRESENCE = [
     href: 'https://dubaicompanieslist.com/business/solarize-digitech-llc/',
     category: 'UAE Directory',
   },
+  {
+    name: 'Trustpilot',
+    href: 'https://www.trustpilot.com/review/solarizedigitech.com',
+    category: 'Customer Reviews',
+  },
 ]

@@ -108,6 +108,7 @@ const structuredData = {
         'https://justsearch.ae/business/solarize-digitech-15dbf303',
         'https://enterpriseleague.com/company/solarize-digitech',
         'https://dubaicompanieslist.com/business/solarize-digitech-llc/',
+        'https://www.trustpilot.com/review/solarizedigitech.com',
       ],
     },
     {
