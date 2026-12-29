@@ -31,7 +31,7 @@ export default function PartnersPage() {
             Built with trusted global technology partners.
           </h1>
           <p className="text-base sm:text-lg text-muted-dark leading-relaxed max-w-2xl">
-            We combine PADS4 enterprise signage, ECS LIVA edge computing, MileStrong LEDs, RC Stars and Netoptouch kiosks with commercial displays and AI platforms across the UAE.
+            We combine enterprise signage CMS, edge computing, LED displays, interactive kiosks, AI vision and cloud infrastructure across the UAE.
           </p>
         </div>
       </section>
@@ -43,24 +43,20 @@ export default function PartnersPage() {
             <span>TECHNOLOGY PARTNERS</span>
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-line mb-6">
-            {PARTNERS.map((partner, idx) => (
+          <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-line mb-6">
+            {PARTNERS.map((partner) => (
               <div
                 key={partner.name}
-                className="p-7 border-r border-b border-line bg-white/40 hover:bg-brand-tint/35 transition-colors flex flex-col justify-between min-h-[210px]"
+                className="p-6 border-r border-b border-line bg-white/40 hover:bg-brand-tint/35 transition-colors flex flex-col items-center justify-center text-center"
               >
-                <span className="font-mono text-[11px] text-brand-deep mb-4 block">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h2 className="text-xl font-bold text-obsidian mb-1.5">{partner.name}</h2>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-brand-deep mb-3">
-                    {partner.category}
-                  </p>
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                    {partner.description}
-                  </p>
+                <div className="w-full aspect-[2/1] flex items-center justify-center mb-3">
+                  <img
+                    src={partner.logo}
+                    alt={partner.name}
+                    className="w-full h-full object-contain"
+                  />
                 </div>
+                <h2 className="text-sm font-semibold text-obsidian">{partner.name}</h2>
               </div>
             ))}
           </div>
@@ -74,15 +70,21 @@ export default function PartnersPage() {
           <h2 className="text-3xl font-bold tracking-tight text-obsidian mb-8">
             Organizations we have delivered for.
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4">
             {CLIENTS.map((client) => (
               <div
                 key={client.name}
-                className="px-5 py-5 border border-line bg-sand/50 flex flex-col justify-between"
+                className="p-5 border border-line bg-sand/50 flex flex-col items-center justify-center text-center"
               >
-                <span className="text-sm font-bold text-obsidian mb-1">{client.name}</span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-                  {client.sector}
+                <div className="w-full aspect-[2/1] flex items-center justify-center mb-3">
+                  <img
+                    src={client.logo}
+                    alt={client.name}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <span className="text-xs sm:text-sm font-semibold text-obsidian">
+                  {client.name}
                 </span>
               </div>
             ))}

@@ -44,12 +44,16 @@ export default function PartnersClientsSection() {
                 delay: idx * 0.05,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="p-6 border-r border-b border-obsidian/15 bg-paper/40 hover:bg-brand-tint/40 transition-colors"
+              className="p-5 border-r border-b border-obsidian/15 bg-paper/40 hover:bg-brand-tint/40 transition-colors flex flex-col items-center justify-center text-center"
             >
-              <p className="text-base font-bold text-obsidian mb-1">{partner.name}</p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-                {partner.category}
-              </p>
+              <div className="w-full aspect-[2/1] flex items-center justify-center mb-3">
+                <img
+                  src={partner.logo}
+                  alt={partner.name}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <p className="text-xs sm:text-sm font-semibold text-obsidian">{partner.name}</p>
             </motion.div>
           ))}
         </div>
@@ -68,7 +72,7 @@ export default function PartnersClientsSection() {
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted mb-6">
             UAE &amp; GLOBAL CUSTOMER BASE
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
             {CLIENTS.map((client, idx) => (
               <motion.div
                 key={client.name}
@@ -80,14 +84,16 @@ export default function PartnersClientsSection() {
                   delay: idx * 0.035,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="px-4 py-4 border border-obsidian/10 bg-paper/60 hover:border-brand-deep/40 flex flex-col justify-center text-center transition-colors"
+                className="p-4 border border-obsidian/10 bg-paper/60 hover:border-brand-deep/40 flex flex-col items-center justify-center text-center transition-colors"
               >
-                <span className="text-xs sm:text-sm font-semibold text-obsidian mb-1">
-                  {client.name}
-                </span>
-                <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
-                  {client.sector}
-                </span>
+                <div className="w-full aspect-[2/1] flex items-center justify-center mb-2.5">
+                  <img
+                    src={client.logo}
+                    alt={client.name}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <span className="text-xs font-semibold text-obsidian">{client.name}</span>
               </motion.div>
             ))}
           </div>

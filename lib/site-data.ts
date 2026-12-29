@@ -184,7 +184,7 @@ export const SOLUTIONS: SolutionItem[] = [
       { index: '03', text: 'Install, commission and support with Managed Content Services (MCS) & SLAs.' },
     ],
     evidenceNote:
-      'Flagship UAE deployments include Emaar Socio Park Dubai Hills (BMS-integrated elevator signage), Holiday Inn (LED displays & network infrastructure), Four Points by Sheraton (remote CMS), Sharjah Cornish Hotel (marketing signage), Emirates Sands (F&B digital menu boards), and Tajmeel Clinic — Burjeel Holding (doctor room signage).',
+      'Flagship UAE deployments include Emaar Socio Park Dubai Hills (BMS-integrated elevator signage), Holiday Inn (LED displays & network infrastructure), Four Points by Sheraton (remote CMS), Sharjah Corniche Hotel (marketing signage), Emirates Sands (F&B digital menu boards), and Tajmeel Clinic — Burjeel Holding (doctor room signage).',
   },
 ]
 
@@ -346,7 +346,7 @@ export const INDUSTRIES: IndustryItem[] = [
       { index: '03', text: 'Manage seasonal promotions and menus remotely with Managed Content Services.' },
     ],
     evidenceNote:
-      'Holiday Inn: LED displays and network infrastructure. Four Points by Sheraton: Remote Content Management software. Sharjah Cornish Hotel: Digital signage screens for marketing. Emaar Socio Park Dubai Hills: BMS-integrated lift signage. The Devon Valley Hotel & Emirates Sands F&B digital menus.',
+      'Holiday Inn: LED displays and network infrastructure. Four Points by Sheraton: Remote Content Management software. Sharjah Corniche Hotel: Digital signage screens for marketing. Emaar Socio Park Dubai Hills: BMS-integrated lift signage. The Devon Valley Hotel & Emirates Sands F&B digital menus.',
     relatedSolutions: [
       { label: 'Digital Signage', href: '/solutions/digital-signage' },
       { label: 'IoT & Digital Engineering', href: '/solutions/iot' },
@@ -497,67 +497,70 @@ export const DELIVERY_TIERS = [
 export const PARTNERS = [
   {
     name: 'PADS4 (NDS)',
-    category: 'Data-Driven Signage & Smart Building CMS',
+    logo: '/logos/pads4.png',
+    category: 'Smart Building & Signage CMS',
     description:
       'Enterprise CMS connecting API, SQL, XML, JSON, FIDS, QMS, PMS, HIS and BMS data sources across screens, kiosks and video walls.',
   },
   {
     name: 'ECS Taiwan LIVA',
+    logo: '/logos/ecs.png',
     category: 'Edge Computing & Mini PCs',
     description:
       'Ultra-compact, fanless 24/7 LIVA Z, LIVA One and LIVA X/ZE mini PCs powering kiosks, signage players and IoT edge nodes.',
   },
   {
     name: 'MileStrong LED',
+    logo: '/logos/milestrong.png',
     category: 'Indoor, Outdoor & Creative LED',
     description:
       'Fine-pitch indoor/outdoor LED walls, transparent glass-facade LEDs, 360° sphere/cube displays and smart LED posters.',
   },
   {
-    name: 'RC Stars',
-    category: 'Commercial LCD & Outdoor Kiosks',
-    description:
-      '43"/55"/65" freestanding totems, IP65 sunlight-readable outdoor displays and self-service kiosks with printers and scanners.',
-  },
-  {
-    name: 'Netoptouch',
-    category: 'Smart Kiosks & Queue Terminals',
-    description:
-      'Digital signage totems, payment/ticketing self-service kiosks, outdoor smart terminals and queue management hardware.',
-  },
-  {
-    name: 'Samsung & LG Business',
+    name: 'Samsung Business',
+    logo: '/logos/samsung.png',
     category: 'Commercial 4K UHD Displays',
     description:
       'High-brightness 500 cd/m² commercial panels and bezel-free video wall displays engineered for 24/7 operation.',
   },
   {
+    name: 'LG Business',
+    logo: '/logos/lg.png',
+    category: 'Commercial Signage & OLED',
+    description:
+      'Commercial-grade digital signage, OLED and stretch displays for retail, hospitality, corporate and transport.',
+  },
+  {
     name: 'Dahua Technology',
+    logo: '/logos/dahua.png',
     category: 'AI Vision & Audience Analytics',
     description:
       'ISAPI thermal/temperature cameras, people counting and anonymous audience measurement sensors.',
   },
   {
-    name: 'RGB Display Solutions',
-    category: 'Video Wall Controllers',
+    name: 'Azure & AWS',
+    logo: '/logos/azure-aws.png',
+    category: 'Cloud & Generative AI',
     description:
-      'Multi-screen video wall processing and high-resolution display control infrastructure.',
+      'Scalable cloud infrastructure, serverless APIs, Azure OpenAI and enterprise data analytics platforms.',
+  },
+  {
+    name: 'RC Stars',
+    logo: '/logos/rcstars.png',
+    category: 'Commercial LCD & Outdoor Kiosks',
+    description:
+      '43"/55"/65" freestanding totems, IP65 sunlight-readable outdoor displays and self-service kiosks with printers and scanners.',
   },
 ]
 
 export const CLIENTS = [
-  { name: 'Emaar (Socio Park Dubai Hills)', sector: 'Real Estate & Smart Elevators' },
-  { name: 'Abu Dhabi Ports', sector: 'Maritime & Industrial' },
-  { name: 'Burjeel Holding (Tajmeel Clinic)', sector: 'Healthcare' },
-  { name: 'Four Points by Sheraton', sector: 'Hospitality' },
-  { name: 'Holiday Inn', sector: 'Hospitality' },
-  { name: 'Sharjah Cornish Hotel', sector: 'Hospitality' },
-  { name: 'Balmer Lawrie & Co. Ltd (UAE)', sector: 'Manufacturing' },
-  { name: 'Emirates Sands Contracting LLC', sector: 'F&B & Contracting' },
-  { name: 'DUBCO Construction LLC', sector: 'Construction' },
-  { name: 'The Devon Valley Hotel', sector: 'Hospitality' },
-  { name: 'Burger Point', sector: 'QSR & F&B' },
-  { name: 'Amna Awan LLC', sector: 'Communications' },
+  { name: 'Emaar', logo: '/logos/emaar.png', sector: 'Real Estate & Smart Elevators' },
+  { name: 'Abu Dhabi Ports', logo: '/logos/adports.png', sector: 'Maritime & Industrial' },
+  { name: 'Burjeel Holding', logo: '/logos/burjeel.png', sector: 'Healthcare' },
+  { name: 'Four Points by Sheraton', logo: '/logos/fourpoints.png', sector: 'Hospitality' },
+  { name: 'Holiday Inn', logo: '/logos/holidayinn.png', sector: 'Hospitality' },
+  { name: 'Sharjah Corniche Hotel', logo: '/logos/sharjah-corniche.png', sector: 'Hospitality' },
+  { name: 'Balmer Lawrie & Co. Ltd', logo: '/logos/balmer-lawrie.png', sector: 'Manufacturing' },
 ]
 
 export const PRODUCTS = [
@@ -663,7 +666,7 @@ export const PORTFOLIO_PROJECTS = [
   {
     index: '01',
     sector: 'HOSPITALITY & REAL ESTATE SIGNAGE',
-    title: 'Emaar Socio Park Dubai Hills, Holiday Inn, Four Points & Sharjah Cornish Hotel.',
+    title: 'Emaar Socio Park Dubai Hills, Holiday Inn, Four Points & Sharjah Corniche Hotel.',
     challenge:
       'Deliver consistent guest communication, elevator displays and F&B menu management across premier UAE properties.',
     implementation:
