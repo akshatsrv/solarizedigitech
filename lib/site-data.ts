@@ -561,6 +561,11 @@ export const CLIENTS = [
   { name: 'Holiday Inn', logo: '/logos/holidayinn.png', sector: 'Hospitality' },
   { name: 'Sharjah Corniche Hotel', logo: '/logos/sharjah-corniche.png', sector: 'Hospitality' },
   { name: 'Balmer Lawrie & Co. Ltd', logo: '/logos/balmer-lawrie.png', sector: 'Manufacturing' },
+  { name: 'DUBCO Construction LLC', logo: '/logos/dubco.png', sector: 'Construction' },
+  { name: 'Emirates Sands Contracting', logo: '/logos/emirates-sands.png', sector: 'F&B & Contracting' },
+  { name: 'The Devon Valley Hotel', logo: '/logos/devon-valley.png', sector: 'Hospitality' },
+  { name: 'Burger Point', logo: '/logos/burger-point.png', sector: 'QSR & F&B' },
+  { name: 'Amna Awan LLC', logo: '/logos/amna-awan.png', sector: 'Communications' },
 ]
 
 export const PRODUCTS = [
