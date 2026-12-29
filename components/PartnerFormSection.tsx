@@ -58,7 +58,7 @@ export default function PartnerFormSection() {
         `Phone / WhatsApp: ${formData.phone}`,
         `Website: ${formData.website || 'Not provided'}`,
         ``,
-        `How they connect with Solarize Digitech:`,
+        `How they connect with Solarize DigiTech:`,
         formData.howConnect,
         ``,
         `Additional notes:`,
@@ -123,7 +123,7 @@ export default function PartnerFormSection() {
               </button>
             </div>
             <h3 className="text-2xl font-bold text-obsidian mb-2">
-              Partner with Solarize Digitech
+              Partner with Solarize DigiTech
             </h3>
             <p className="text-sm text-muted mb-8">
               Share your company details and how we can collaborate across hardware, software, integration or regional projects.
@@ -302,7 +302,7 @@ export default function PartnerFormSection() {
                       htmlFor="partner-connect"
                       className="block font-mono text-[11px] uppercase tracking-[0.12em] text-muted mb-1.5"
                     >
-                      How do you connect with Solarize Digitech? *
+                      How do you connect with Solarize DigiTech? *
                     </label>
                     <textarea
                       id="partner-connect"

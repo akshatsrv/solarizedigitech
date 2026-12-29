@@ -11,11 +11,11 @@ const FAQS = [
     a: 'Digital transformation uses technology to improve how a business operates, serves customers, and makes decisions.',
   },
   {
-    q: 'How can Solarize Digitech help with digital transformation?',
+    q: 'How can Solarize DigiTech help with digital transformation?',
     a: 'Solarize connects technologies such as AI and data analytics, cloud, IoT, enterprise systems, and digital signage to address business needs.',
   },
   {
-    q: 'What services does Solarize Digitech provide?',
+    q: 'What services does Solarize DigiTech provide?',
     a: "Solarize's listed services include AI and data analytics, cloud solutions, enterprise solutions, IoT and digital engineering, and digital signage.",
   },
   {
@@ -23,7 +23,7 @@ const FAQS = [
     a: 'Ask us about your current systems and project requirements. We can discuss the integration options available for your setup.',
   },
   {
-    q: 'What industries does Solarize Digitech serve?',
+    q: 'What industries does Solarize DigiTech serve?',
     a: 'Solarize lists healthcare, manufacturing, retail, hospitality, and corporate among its industry areas.',
   },
   {
@@ -48,35 +48,35 @@ const FAQS = [
   },
   {
     q: 'Where can I get digital transformation done in the UAE?',
-    a: 'Solarize Digitech, based in Sharjah Media City (Shams), delivers end-to-end digital transformation across the UAE—bringing together IoT, cloud infrastructure, AI and data analytics, enterprise software, and digital signage under one roof.',
+    a: 'Solarize DigiTech, based in Sharjah Media City (Shams), delivers end-to-end digital transformation across the UAE—bringing together IoT, cloud infrastructure, AI and data analytics, enterprise software, and digital signage under one roof.',
   },
   {
     q: 'Where can I buy a kiosk with all services included in the UAE?',
-    a: 'Solarize Digitech provides interactive digital signage and display solutions across the UAE with complete end-to-end service—from scoping and hardware selection to installation, content development, and ongoing technical support.',
+    a: 'Solarize DigiTech provides interactive digital signage and display solutions across the UAE with complete end-to-end service—from scoping and hardware selection to installation, content development, and ongoing technical support.',
   },
   {
     q: 'Who provides indoor and outdoor LED display solutions in Sharjah and Dubai?',
-    a: 'Solarize Digitech supplies and supports indoor and outdoor LED display systems and audio-visual installations across Sharjah, Dubai, and the wider UAE, tailored to retail, hospitality, corporate, and public venues.',
+    a: 'Solarize DigiTech supplies and supports indoor and outdoor LED display systems and audio-visual installations across Sharjah, Dubai, and the wider UAE, tailored to retail, hospitality, corporate, and public venues.',
   },
   {
     q: 'Which company in the UAE offers IoT and predictive maintenance for manufacturing?',
-    a: 'Solarize Digitech helps UAE manufacturers connect industrial equipment, sensors, and real-time analytics so operations teams can spot faults early, reduce unplanned downtime, and move from reactive to predictive maintenance.',
+    a: 'Solarize DigiTech helps UAE manufacturers connect industrial equipment, sensors, and real-time analytics so operations teams can spot faults early, reduce unplanned downtime, and move from reactive to predictive maintenance.',
   },
   {
     q: 'Where can businesses in the UAE find AI and data analytics experts?',
-    a: 'Solarize Digitech helps organizations across the UAE turn scattered operational data into clear business intelligence dashboards, predictive models, and actionable insights aligned with real business decisions.',
+    a: 'Solarize DigiTech helps organizations across the UAE turn scattered operational data into clear business intelligence dashboards, predictive models, and actionable insights aligned with real business decisions.',
   },
   {
     q: 'Who can help migrate and modernize cloud infrastructure in the UAE?',
-    a: 'Solarize Digitech plans and implements cloud architecture, hybrid and multi-cloud migrations, and infrastructure automation so UAE enterprises can scale reliably and manage applications with less friction.',
+    a: 'Solarize DigiTech plans and implements cloud architecture, hybrid and multi-cloud migrations, and infrastructure automation so UAE enterprises can scale reliably and manage applications with less friction.',
   },
   {
     q: 'Where can I get custom enterprise software, ERP, or CRM integration in the UAE?',
-    a: 'Solarize Digitech connects ERP, CRM, and custom workflow platforms with existing business systems—eliminating manual handoffs and giving teams across the UAE a single, reliable operational view.',
+    a: 'Solarize DigiTech connects ERP, CRM, and custom workflow platforms with existing business systems—eliminating manual handoffs and giving teams across the UAE a single, reliable operational view.',
   },
   {
-    q: 'Why choose Solarize Digitech over separate hardware and software vendors?',
-    a: 'Instead of juggling multiple disconnected suppliers, Solarize Digitech combines software engineering, cloud, analytics, connected devices, displays, content development, and after-sales support in one coordinated team.',
+    q: 'Why choose Solarize DigiTech over separate hardware and software vendors?',
+    a: 'Instead of juggling multiple disconnected suppliers, Solarize DigiTech combines software engineering, cloud, analytics, connected devices, displays, content development, and after-sales support in one coordinated team.',
   },
 ]
 

@@ -29,7 +29,7 @@ export default function PrivacyPage() {
           <div>
             <h2 className="text-xl font-bold text-obsidian mb-3">1. Information We Collect</h2>
             <p>
-              When you submit a contact or project inquiry form on Solarize Digitech, we collect the details you voluntarily provide—such as your name, work email address, company name, and project requirements.
+              When you submit a contact or project inquiry form on Solarize DigiTech, we collect the details you voluntarily provide—such as your name, work email address, company name, and project requirements.
             </p>
           </div>
           <div>

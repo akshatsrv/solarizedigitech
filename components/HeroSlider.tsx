@@ -12,7 +12,7 @@ const SLIDES = [
     line1: 'Complex technology.',
     line2: 'Connected by design.',
     subtitle:
-      "Solarize Digitech helps organizations connect their equipment, cloud platforms, business software and displays so teams can see what's happening and act on it.",
+      "Solarize DigiTech helps organizations connect their equipment, cloud platforms, business software and displays so teams can see what's happening and act on it.",
     ctaPrimary: { label: 'Discuss a project', href: '/contact' },
     ctaSecondary: { label: 'Explore solutions', href: '/solutions' },
     image: '/hero-tech.jpg',
@@ -27,7 +27,7 @@ const SLIDES = [
     ctaPrimary: { label: 'Discuss a project', href: '/contact' },
     ctaSecondary: { label: 'Explore signage', href: '/solutions/digital-signage' },
     image: '/hero-signage.jpg',
-    imageAlt: 'LED video walls and interactive digital signage kiosks displaying Solarize Digitech',
+    imageAlt: 'LED video walls and interactive digital signage kiosks displaying Solarize DigiTech',
   },
   {
     kicker: 'IOT & DIGITAL ENGINEERING',

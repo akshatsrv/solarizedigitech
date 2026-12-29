@@ -11,7 +11,7 @@ import {
 export const metadata: Metadata = {
   title: 'Company & About Us — UAE AI, IT & AV System Integrator',
   description:
-    'Solarize Digitech LLC is a UAE-headquartered AI, IT & AV system integrator in Sharjah Media City (Shams) delivering connected enterprise software, signage, and IoT.',
+    'Solarize DigiTech LLC is a UAE-headquartered AI, IT & AV system integrator in Sharjah Media City (Shams) delivering connected enterprise software, signage, and IoT.',
   alternates: { canonical: '/about' },
 }
 
@@ -36,7 +36,7 @@ export default function AboutPage() {
             Empowering growth through innovation, integration &amp; commitment.
           </h1>
           <p className="text-base sm:text-lg text-muted-dark leading-relaxed max-w-2xl">
-            Headquartered in Sharjah Media City (Shams), UAE with software &amp; content development centers in Gurgaon and Indore, India—Solarize Digitech transforms organizational communication into a connected canvas.
+            Headquartered in Sharjah Media City (Shams), UAE with software &amp; content development centers in Gurgaon and Indore, India—Solarize DigiTech transforms organizational communication into a connected canvas.
           </p>
         </div>
       </section>
@@ -51,7 +51,7 @@ export default function AboutPage() {
             Across software, AI and physical spaces.
           </h2>
           <p className="text-base md:text-lg text-muted leading-relaxed mb-5">
-            Solarize Digitech LLC brings together PADS4 digital signage, indoor and outdoor LED displays, interactive kiosks, AI Digital Human avatars, cloud infrastructure, and enterprise IT/automation under one roof.
+            Solarize DigiTech LLC brings together PADS4 digital signage, indoor and outdoor LED displays, interactive kiosks, AI Digital Human avatars, cloud infrastructure, and enterprise IT/automation under one roof.
           </p>
           <p className="text-base md:text-lg text-muted leading-relaxed mb-8">
             Our dedicated engineering and Managed Content Services (MCS) teams support every stage—from site survey and solution architecture to installation, remote monitoring and SLA-backed maintenance.

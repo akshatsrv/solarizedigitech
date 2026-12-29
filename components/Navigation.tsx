@@ -88,7 +88,7 @@ export default function Navigation() {
         >
           <img
             src="/logo.png"
-            alt="Solarize Digitech"
+            alt="Solarize DigiTech"
             className="h-11 md:h-12 lg:h-14 w-auto object-contain"
           />
         </Link>

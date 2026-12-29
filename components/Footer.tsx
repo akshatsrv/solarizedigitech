@@ -14,7 +14,7 @@ export default function Footer() {
             <Link href="/" className="inline-block mb-5 hover:opacity-85 transition-opacity">
               <img
                 src="/logo.png"
-                alt="Solarize Digitech"
+                alt="Solarize DigiTech"
                 className="h-10 w-auto object-contain"
               />
             </Link>
@@ -26,7 +26,7 @@ export default function Footer() {
                 href={SOCIAL_LINKS.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Solarize Digitech on Instagram"
+                aria-label="Solarize DigiTech on Instagram"
                 className="w-9 h-9 border border-white/15 flex items-center justify-center text-paper/80 hover:border-brand hover:text-brand transition-colors"
               >
                 <Instagram className="w-4 h-4" />
@@ -35,7 +35,7 @@ export default function Footer() {
                 href={SOCIAL_LINKS.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Solarize Digitech on LinkedIn"
+                aria-label="Solarize DigiTech on LinkedIn"
                 className="w-9 h-9 border border-white/15 flex items-center justify-center text-paper/80 hover:border-brand hover:text-brand transition-colors"
               >
                 <Linkedin className="w-4 h-4" />
@@ -44,7 +44,7 @@ export default function Footer() {
                 href={SOCIAL_LINKS.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Solarize Digitech on Facebook"
+                aria-label="Solarize DigiTech on Facebook"
                 className="w-9 h-9 border border-white/15 flex items-center justify-center text-paper/80 hover:border-brand hover:text-brand transition-colors"
               >
                 <Facebook className="w-4 h-4" />

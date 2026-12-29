@@ -1,5 +1,5 @@
 export const CONTACT_INFO = {
-  company: 'Solarize Digitech LLC',
+  company: 'Solarize DigiTech LLC',
   tagline:
     'Transforming organizational communication into a connected canvas that informs, inspires, and influences.',
   address: 'Sharjah Media City (Shams), Al Messaned, Al Bataeh, Sharjah, United Arab Emirates',

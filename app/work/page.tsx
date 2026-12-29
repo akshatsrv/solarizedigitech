@@ -7,7 +7,7 @@ import { PORTFOLIO_PROJECTS } from '@/lib/site-data'
 export const metadata: Metadata = {
   title: 'Work & Case Studies — UAE Enterprise, AI & Signage Projects',
   description:
-    'Explore Solarize Digitech deployments across UAE hospitality, healthcare, ports, manufacturing, generative AI CRM, and enterprise ERP platforms.',
+    'Explore Solarize DigiTech deployments across UAE hospitality, healthcare, ports, manufacturing, generative AI CRM, and enterprise ERP platforms.',
   alternates: { canonical: '/work' },
 }
 

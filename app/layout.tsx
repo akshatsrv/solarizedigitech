@@ -20,19 +20,19 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 const SITE_URL = 'https://www.solarizedigitech.com'
-const DEFAULT_TITLE = 'Solarize Digitech | AI, IT & AV Solutions in UAE'
+const DEFAULT_TITLE = 'Solarize DigiTech | AI, IT & AV Solutions in UAE'
 const DEFAULT_DESCRIPTION =
-  'Solarize Digitech delivers enterprise AI & Data Analytics, Cloud, IoT & Digital Engineering, Digital Signage, LED Video Walls, Interactive Kiosks, and AV/IT integration across Dubai, Sharjah & UAE.'
+  'Solarize DigiTech delivers enterprise AI & Data Analytics, Cloud, IoT & Digital Engineering, Digital Signage, LED Video Walls, Interactive Kiosks, and AV/IT integration across Dubai, Sharjah & UAE.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: DEFAULT_TITLE,
-    template: '%s | Solarize Digitech',
+    template: '%s | Solarize DigiTech',
   },
   description: DEFAULT_DESCRIPTION,
   keywords: [
-    'Solarize Digitech',
+    'Solarize DigiTech',
     'AI solutions UAE',
     'IT solutions UAE',
     'AV integration UAE',
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_AE',
     url: SITE_URL,
-    siteName: 'Solarize Digitech',
+    siteName: 'Solarize DigiTech',
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     images: [
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
         url: '/hero-signage.jpg',
         width: 1200,
         height: 630,
-        alt: 'Solarize Digitech — AI, IT & AV Solutions in UAE',
+        alt: 'Solarize DigiTech — AI, IT & AV Solutions in UAE',
       },
     ],
   },
@@ -94,8 +94,8 @@ const structuredData = {
     {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
-      name: 'Solarize Digitech LLC',
-      alternateName: 'Solarize Digitech',
+      name: 'Solarize DigiTech LLC',
+      alternateName: 'Solarize DigiTech',
       url: SITE_URL,
       logo: `${SITE_URL}/favicon.png`,
       email: 'info@solarizedigitech.com',
@@ -116,7 +116,7 @@ const structuredData = {
     {
       '@type': 'LocalBusiness',
       '@id': `${SITE_URL}/#localbusiness`,
-      name: 'Solarize Digitech LLC',
+      name: 'Solarize DigiTech LLC',
       image: `${SITE_URL}/hero-signage.jpg`,
       url: SITE_URL,
       telephone: '+971564871647',
@@ -142,7 +142,7 @@ const structuredData = {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: 'Solarize Digitech',
+      name: 'Solarize DigiTech',
       publisher: { '@id': `${SITE_URL}/#organization` },
     },
   ],

@@ -133,7 +133,7 @@ export default function CareersPage() {
             <span>CAREERS</span>
           </p>
           <h1 className="text-4xl sm:text-5xl md:text-[56px] font-bold tracking-[-0.03em] leading-[1.06] text-white max-w-3xl mb-6">
-            Grow with Solarize Digitech.
+            Grow with Solarize DigiTech.
           </h1>
           <p className="text-base sm:text-lg text-muted-dark leading-relaxed max-w-2xl">
             We are looking for driven, entrepreneurial talent to help bring digital signage, AI, cloud and smart display solutions to businesses across the UAE.

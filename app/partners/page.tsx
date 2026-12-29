@@ -6,7 +6,7 @@ import PartnerFormSection from '@/components/PartnerFormSection'
 export const metadata: Metadata = {
   title: 'Technology Partners & UAE Clients',
   description:
-    'Strategic technology alliances and UAE enterprise clients served by Solarize Digitech across AI, cloud, digital signage, LED displays, and IoT.',
+    'Strategic technology alliances and UAE enterprise clients served by Solarize DigiTech across AI, cloud, digital signage, LED displays, and IoT.',
   alternates: { canonical: '/partners' },
 }
 
